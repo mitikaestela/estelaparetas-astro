@@ -10,6 +10,9 @@ const { title = 'Diseño Web en A Coruña | Estela Paretas - Especialista en Wor
 <title>{title}</title>
 <meta name="robots" content="noindex,nofollow" />
 <meta name="description" content={description} />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.gstatic.com/s/urbanist/v18/L0x-DF02iFML4hGCyMqlbS0.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="https://fonts.gstatic.com/s/seaweedscript/v17/bx6cNx6Tne2pxOATYE8C_Rsoe3WO8qY.woff2" as="font" type="font/woff2" crossorigin />
 {styles.map(href => <link rel="stylesheet" href={href} />)}
 <link rel="stylesheet" href="/styles/astro.css" />
 </head>

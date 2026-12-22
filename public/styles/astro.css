@@ -13,6 +13,8 @@ body.menu-open { overflow:hidden; }
 @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto} *, *::before, *::after {animation-duration:.01ms!important;transition-duration:.01ms!important} }
 
 .astro-menu:not([hidden]) .dialog-widget-content { animation:fadeInRight .5s both; }
+.elementor-element-6e6fb192 .elementor-widget-container { aspect-ratio:800 / 633; }
+.elementor-element-6e6fb192 img { display:block; width:100%; height:auto; aspect-ratio:800 / 633; object-fit:cover; }
 .cookie-consent[hidden] { display:none !important; }
 .cookie-consent { position:fixed; z-index:9998; bottom:16px; left:16px; right:16px; max-width:760px; padding:20px; border-radius:12px; box-shadow:0 10px 40px #0005; background:#fff; color:#333; font-family:Urbanist,sans-serif; }
 .cookie-consent p { margin:0 0 16px; }
