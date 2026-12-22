@@ -1,0 +1,17 @@
+---
+import markup from "../content/Footer.html?raw";
+import analytics from '../data/analytics.json';
+---
+<Fragment set:html={markup} />
+<nav class="legal-links" aria-label="Información legal">
+  <a href="/aviso-legal/">Aviso legal</a>
+  <a href="/politica-privacidad/">Privacidad</a>
+  <a href="/politica-cookies/">Cookies</a>
+  <a href="/accesibilidad/">Accesibilidad</a>
+  {analytics.ga4 && <button type="button" data-cookie-settings>Configurar cookies</button>}
+</nav>
+<style>
+  .legal-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 24px; padding:22px; background:#631535; font-size:14px; }
+  .legal-links a { color:white; text-decoration:underline; }
+  .legal-links button { border:0; background:none; color:white; text-decoration:underline; font:inherit; cursor:pointer; padding:0; }
+</style>

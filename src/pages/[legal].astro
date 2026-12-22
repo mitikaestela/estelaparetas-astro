@@ -1,0 +1,68 @@
+---
+import Site from '../layouts/Site.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Menu from '../components/Menu.astro';
+import legalData from '../data/legal.json';
+import aviso from '../../textos-legales/textos-legales-wp/textos-legales-wp/paginas/aviso-legal.html?raw';
+import privacidad from '../../textos-legales/textos-legales-wp/textos-legales-wp/paginas/politica-privacidad.html?raw';
+import cookies from '../content/politica-cookies-astro.html?raw';
+import accesibilidad from '../../textos-legales/textos-legales-wp/textos-legales-wp/paginas/accesibilidad.html?raw';
+
+const pages = {
+  'aviso-legal': { title: 'Aviso legal', html: aviso },
+  'politica-privacidad': { title: 'Política de privacidad', html: privacidad },
+  'politica-cookies': { title: 'Política de cookies', html: cookies },
+  accesibilidad: { title: 'Accesibilidad', html: accesibilidad },
+};
+
+export function getStaticPaths() {
+  return ['aviso-legal', 'politica-privacidad', 'politica-cookies', 'accesibilidad'].map(legal => ({ params: { legal } }));
+}
+
+const { legal } = Astro.params;
+const page = pages[legal];
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+const missing = new Set();
+const html = page.html.replace(/\[([a-z_]+)\]/g, (_match, field) => {
+  const value = legalData[field];
+  if (value) return escapeHtml(value);
+  missing.add(field);
+  return `<mark>Dato pendiente: ${escapeHtml(field)}</mark>`;
+});
+---
+<Site title={`${page.title} | Estela Paretas`} description={page.title}>
+  <Header />
+  <main class="legal-page" id="content">
+    <div class="legal-container">
+      <a href="/">← Volver a la portada</a>
+      <h1>{page.title}</h1>
+      <aside class="review-note" role="note">
+        {legal === 'politica-cookies'
+          ? 'Borrador adaptado a la versión Astro. Debe revisarse con la configuración final de Cloudflare antes de publicarlo.'
+          : legal === 'politica-privacidad'
+            ? 'Borrador importado de WordPress. Debe revisarse para reflejar el formulario, Cloudflare Email Service y Google Analytics 4 antes de publicarlo.'
+            : legal === 'accesibilidad'
+              ? 'Borrador importado de WordPress. La fecha indicada no verifica por sí sola el nivel de accesibilidad declarado; este debe revisarse antes de publicarlo.'
+              : 'Borrador importado de WordPress. Debe revisarse antes de publicarlo.'}
+      </aside>
+      <article set:html={html} />
+    </div>
+  </main>
+  <Footer />
+  <Menu />
+</Site>
+
+<style>
+  .legal-page { background:#f5f5f5; color:#333; padding:70px 20px; }
+  .legal-container { max-width:860px; margin:auto; }
+  h1 { color:#631535; font-size:clamp(2.5rem,5vw,4rem); margin:28px 0; }
+  .review-note { padding:18px 22px; background:#fff1d2; border-left:4px solid #9a0e45; margin:30px 0; }
+  article { line-height:1.7; overflow-wrap:anywhere; }
+  article :global(p), article :global(ul), article :global(table) { margin:0 0 1.2em; }
+  article :global(h2), article :global(h3) { color:#631535; margin:1.5em 0 .6em; }
+  article :global(table) { display:block; overflow-x:auto; }
+  article :global(mark) { background:#ffe29b; padding:0 .2em; }
+</style>

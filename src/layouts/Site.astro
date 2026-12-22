@@ -1,0 +1,25 @@
+---
+const styles = ["/styles/50-wp-img-auto-sizes-contain-inline-css.css", "/styles/58-jkit-elements-main-css.css", "/styles/62-elementor-icons-css.css", "/styles/68-wp-emoji-styles-inline-css.css", "/styles/70-global-styles-inline-css.css", "/styles/76-elementor-frontend-css.css", "/styles/78-elementor-frontend-inline-css.css", "/styles/82-widget-heading-css.css", "/styles/84-e-animation-grow-css.css", "/styles/86-widget-image-css.css", "/styles/88-e-animation-pulse-shrink-css.css", "/styles/90-widget-icon-list-css.css", "/styles/92-hello-elementor-css.css", "/styles/94-hello-elementor-theme-style-css.css", "/styles/96-hello-elementor-header-footer-css.css", "/styles/98-widget-social-icons-css.css", "/styles/100-e-apple-webkit-css.css", "/styles/104-hello-elementor-child-style-css.css", "/styles/106-elementor-gf-urbanist-css.css", "/styles/108-elementor-gf-seaweedscript-css.css", "/styles/110-elementor-gf-plusjakartasans-css.css", "/styles/112-elementor-icons-jkiticon-css.css", "/styles/popup-dialog.css", "/styles/popup-widget-divider-css.css", "/styles/popup-widget-nav-menu-css.css", "/styles/popup-widget-form-css.css", "/styles/popup-e-animation-fadeinright-css.css", "/styles/popup-e-popup-css.css", "/styles/popup-elementor-gf-montserrat-css.css", "/styles/menu-original.css"];
+import analytics from '../data/analytics.json';
+const { title = 'Diseño Web en A Coruña | Estela Paretas - Especialista en WordPress', description = 'Diseño web y SEO local de Estela Paretas.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content={description} />
+{styles.map(href => <link rel="stylesheet" href={href} />)}
+<link rel="stylesheet" href="/styles/astro.css" />
+</head>
+<body class="home wp-singular page-template-default page page-id-4733 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master jkit-color-scheme hello-elementor-default elementor-default elementor-kit-4723 elementor-page elementor-page-4733 e--ua-blink e--ua-chrome e--ua-webkit">
+<slot />
+{analytics.ga4 && <aside id="cookie-consent" class="cookie-consent" data-ga4-id={analytics.ga4} aria-label="Preferencias de cookies" hidden>
+  <p>Usamos Google Analytics para conocer el uso de esta web solo si lo aceptas. Puedes cambiar tu elección en cualquier momento.</p>
+  <div class="cookie-actions"><button type="button" data-reject-analytics>Rechazar</button><button type="button" data-accept-analytics>Aceptar analítica</button><a href="/politica-cookies/">Política de cookies</a></div>
+</aside>}
+<script is:inline src="/scripts/site.js"></script>
+{analytics.ga4 && <script is:inline defer src="/scripts/consent.js"></script>}
+</body>
+</html>
