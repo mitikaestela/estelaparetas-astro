@@ -3,7 +3,7 @@ html { scroll-behavior: smooth; margin-top: 0 !important; }
 .astro-menu[hidden] { display: none !important; }
 .astro-menu:not([hidden]) { display:flex; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.8); }
 .astro-menu .dialog-widget-content { position:relative; }
-.astro-menu .dialog-lightbox-close-button { cursor:pointer; z-index:2; }
+.astro-menu .dialog-lightbox-close-button { padding:0; border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; z-index:2; }
 .astro-menu .dialog-message { overflow:auto; max-height:100dvh; }
 body.menu-open { overflow:hidden; }
 .jkit-tabs .tab-nav { cursor:pointer; }
