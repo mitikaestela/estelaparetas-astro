@@ -26,21 +26,21 @@ document.addEventListener('keydown', event => {
  else if (!event.shiftKey && document.activeElement===last) {event.preventDefault();first?.focus()}
 });
 document.querySelectorAll('.jkit-tabs').forEach(tabs => {
- const buttons = [...tabs.querySelectorAll('.tab-nav')];
+ const items = [...tabs.querySelectorAll('.tab-nav')].map(item => ({item, control:item.querySelector('.tab-title')})).filter(({control}) => control);
  const panels = [...tabs.querySelectorAll('.tab-content-list > .tab-content')];
  tabs.querySelector('.tab-nav-list')?.setAttribute('role','tablist');
  const activate = index => {
-  buttons.forEach((b,i) => {b.classList.toggle('active',i===index); b.setAttribute('aria-selected',String(i===index)); b.tabIndex=i===index?0:-1});
-  panels.forEach(p => {const active=p.classList.contains(buttons[index].dataset.tab);p.classList.toggle('active',active);p.hidden=!active});
+  items.forEach(({item,control},i) => {item.classList.toggle('active',i===index); control.setAttribute('aria-selected',String(i===index)); control.tabIndex=i===index?0:-1});
+  panels.forEach(p => {const active=p.classList.contains(items[index].item.dataset.tab);p.classList.toggle('active',active);p.hidden=!active});
  };
- buttons.forEach((button,index) => {
-  button.setAttribute('role','tab');button.id='tab-'+index;button.setAttribute('aria-controls',button.dataset.tab);
-  button.addEventListener('click',() => activate(index));
-  button.addEventListener('keydown',e => {
+ items.forEach(({item,control},index) => {
+  control.setAttribute('role','tab');control.id='tab-'+index;control.setAttribute('aria-controls',item.dataset.tab);
+  item.addEventListener('click',() => activate(index));
+  control.addEventListener('keydown',e => {
    if (['Enter',' '].includes(e.key)) {e.preventDefault();activate(index)}
    if (['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key)) {
-    e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+buttons.length)%buttons.length;
-    activate(next);buttons[next].focus();
+    e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+items.length)%items.length;
+    activate(next);items[next].control.focus();
    }
   });
  });
